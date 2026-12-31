@@ -4,10 +4,16 @@ name: Daily Developer Report
 on:
   schedule:
     - cron: '47 3 * * *'
+    - cron: '23 7 * * *'
+    - cron: '37 13 * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: daily-developer-report
+  cancel-in-progress: false
 
 jobs:
   update:
@@ -19,12 +25,23 @@ jobs:
       - name: Generate activity report
         env:
           GH_TOKEN: ${{ github.token }}
+          TZ: Asia/Kolkata
         run: |
-          echo "# Automated Developer Report" > activity.md
-          echo "Last updated: $(date -u)" >> activity.md
-          echo "" >> activity.md
-          gh repo list "${{ github.repository_owner }}" \
-            --limit 100 --visibility public >> activity.md
+          TODAY=$(date +%F)
+
+          if grep -Fxq "Report date: $TODAY" activity.md 2>/dev/null; then
+            echo "Today's report already exists."
+            exit 0
+          fi
+
+          {
+            echo "# Automated Developer Report"
+            echo ""
+            echo "Report date: $TODAY"
+            echo ""
+            gh repo list "${{ github.repository_owner }}" \
+              --limit 100 --visibility public
+          } > activity.md
 
       - name: Commit and push
         run: |
