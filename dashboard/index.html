@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Developer Maintenance Hub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="term-bar">
+    <span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span>
+    <span class="term-title">dev-maintenance-hub — bash</span>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <h1>~/developer-maintenance-hub</h1>
+      <p id="meta" class="muted">loading…</p>
+    </section>
+
+    <section class="grid" aria-label="Overview">
+      <article class="card"><h2>Health score</h2><p id="score" class="big">–</p><p class="muted" id="score-note"></p></article>
+      <article class="card"><h2>Contributions</h2><p id="total" class="big">–</p><p class="muted" id="total-note"></p></article>
+      <article class="card"><h2>Streak</h2><p id="streak" class="big">–</p><p class="muted" id="streak-note"></p></article>
+      <article class="card"><h2>Open items</h2><p id="open" class="big">–</p><p class="muted">issues · PRs</p></article>
+    </section>
+
+    <section class="card">
+      <h2>Contribution heatmap <span class="muted">(UTC, last 53 weeks)</span></h2>
+      <div id="heatmap" class="heatmap" role="img" aria-label="Contribution heatmap"></div>
+      <div class="legend muted"><span>less</span><i class="lvl0"></i><i class="lvl1"></i><i class="lvl2"></i><i class="lvl3"></i><i class="lvl4"></i><span>more</span></div>
+    </section>
+
+    <section class="grid two">
+      <article class="card">
+        <h2>Repository health</h2>
+        <div id="health"></div>
+      </article>
+      <article class="card">
+        <h2>Recent activity</h2>
+        <ul id="events" class="log"></ul>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2>Maintenance log</h2>
+      <pre id="log" class="log"></pre>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+# Optional developer-maintenance workflow: autopopulate contribution graph.
+#
+# This workflow is DISABLED by default. Do NOT enable without explicit approval.
+# It uses the third-party (non-GitHub-certified) action
+# bcanseco/github-contribution-graph-action@v2.0.2 which pushes empty commits
+# to the repository so they appear in the contribution graph.
+#
+# Security & attribution notes:
+# - Pin the action version (v2.0.2 below) — do not use floating tags.
+# - Requires repository secret GIT_EMAIL (email attached to your GitHub account;
+#   without a matching email the commits will not show as contributions).
+# - GITHUB_TOKEN needs contents: write; it is short-lived and repo-scoped.
+# - Do NOT set FORCE_PUSH=true: it rewrites history on every run.
+# - Commits are attributable via GIT_EMAIL; GIT_COMMIT_MESSAGE names the bot run.
+# - No backdating: MAX_DAYS=1 and ORIGIN_TIMESTAMP=now keep commits current-day.
+#
+name: Contribution graph (opt-in, disabled)
+on:
+  workflow_dispatch:   # manual run only
+permissions:
+  contents: write
+concurrency:
+  group: contribution-graph
+  cancel-in-progress: false
+jobs:
+  graph:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Populate today's contribution
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GIT_EMAIL: ${{ secrets.GIT_EMAIL }}
+          GIT_COMMIT_MESSAGE: "chore(actions): maintain contribution graph"
+          MAX_DAYS: "1"
+          MIN_COMMITS_PER_DAY: "1"
+          MAX_COMMITS_PER_DAY: "1"
+          INCLUDE_WEEKDAYS: "true"
+          INCLUDE_WEEKENDS: "true"
+          FORCE_PUSH: "false"
+        uses: bcanseco/github-contribution-graph-action@v2.0.2

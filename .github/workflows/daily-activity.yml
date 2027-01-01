@@ -1,4 +1,5 @@
 name: Daily GitHub activity
+# Cron runs in UTC: 17 1 * * * == 01:17 UTC == 06:47 IST.
 on:
   schedule:
     - cron: '17 1 * * *'
@@ -11,6 +12,7 @@ concurrency:
 jobs:
   report:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -21,8 +23,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-      - name: Sync and push report
+      - name: Sync and push reports
         env:
           GITHUB_TOKEN: ${{ github.token }}
           REPORT_USER: ${{ github.repository_owner }}
-        run: python main.py --sync-github --commit-push
+          GITHUB_REPO: ${{ github.event.repository.name }}
+        run: python main.py --sync-github --health --dashboard --commit-push
